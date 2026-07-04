@@ -1,4 +1,7 @@
-﻿namespace C__hm3
+﻿using System.ComponentModel.DataAnnotations;
+using static C__hm3.Program;
+
+namespace C__hm3
 {
     internal class Program
     {
@@ -51,7 +54,7 @@
             private string _description;
             private string _phone;
             private string _email;
-
+            private int _employees;
 
             public void SetName(string name)
             {
@@ -103,13 +106,58 @@
                 return _email;
             }
 
-            public Journal(string name, int year, string description, string phone, string email)
+            public int GetEmployees( )
+            {
+                return _employees;
+            }
+
+            public void setEmployees(int value)
+            {
+                _employees = value;
+            }
+
+            public static Journal operator +(Journal n, int value )
+            {
+                return new Journal ( n._name,n._year, n._description,n._phone,n._email, n._employees + value);
+            }
+            public static bool operator ==(Journal j1, Journal j2)
+            {
+                return j1._employees == j2._employees;
+            }
+
+            public static bool operator !=(Journal j1, Journal j2)
+            {
+                return j1._employees != j2._employees;
+            }
+
+            public static bool operator >(Journal j1, Journal j2)
+            {
+                return j1._employees > j2._employees;
+            }
+            public static bool operator <(Journal j1, Journal j2)
+            {
+                return j1._employees < j2._employees;
+            }
+            public override bool Equals(object obj)
+            {
+                if (obj is Journal j)
+                    return this._employees == j._employees;
+
+                return false;
+            }
+            public override int GetHashCode()
+            {
+                return _employees.GetHashCode();
+            }
+
+            public Journal(string name, int year, string description, string phone, string email, int employees)
             {
                 _name = name;
                 _year = year;
                 _description = description;
                 _phone = phone;
                 _email = email;
+                _employees = employees;
             }
 
 
@@ -131,16 +179,53 @@
                 private string _profile;
                 private string _phone;
                 private string _email;
-
-                public Shop(string name, string address, string profile, string phone, string email)
+                private double _square;
+                public Shop(string name, string address, string profile, string phone, string email,double square)
                 {
                     _name = name;
                     _address = address;
                     _profile = profile;
                     _phone = phone;
                     _email = email;
+                    _square = square;
+                }
+                public static Shop operator +(Shop n, double value)
+                {
+                    return new Shop(n._name, n._address, n._profile, n._phone, n._email, n._square + value);
+                }
+                public static Shop operator -(Shop n, double value)
+                {
+                    return new Shop(n._name, n._address, n._profile, n._phone, n._email, n._square - value);
+                }
+                public static bool operator ==(Shop j1, Shop j2)
+                {
+                    return j1._square == j2._square;
                 }
 
+                public static bool operator !=(Shop j1, Shop j2)
+                {
+                    return j1._square != j2._square;
+                }
+
+                public static bool operator >(Shop j1, Shop j2)
+                {
+                    return j1._square > j2._square;
+                }
+                public static bool operator <(Shop j1, Shop j2)
+                {
+                    return j1._square < j2._square;
+                }
+                public override bool Equals(object obj)
+                {
+                    if (obj is Journal j)
+                        return this._square == j._employees;
+
+                    return false;
+                }
+                public override int GetHashCode()
+                {
+                    return _square.GetHashCode();
+                }
                 public void SetName(string name)
                 {
                     _name = name;
@@ -388,15 +473,26 @@
                 2010,
                 "IT and programming journal",
                 "+49 123 456 789",
-                "info@techworld.com");
+                "info@techworld.com",100);
+                Journal j2 = new Journal("Tech World",
+                    2010,
+                    "IT and programming journal",
+                    "+49 123 456 789",
+                    "info@techworld.com", 110);
                 Console.WriteLine(j.GetName());
+                Console.WriteLine(j!=j2);
+                Journal j3 = j + 10;
+                Console.WriteLine(j3 == j2);
+                Console.WriteLine(j > j2);
+                Console.WriteLine(j < j2);
+                Console.WriteLine(j3.Equals(j));
                 //Task 6
                 Shop s = new Shop(
                 "Tech Store",
                 "Berlin, Alexanderplatz",
                 "Electronics shop",
                 "+49 111 222 333",
-                "info@techstore.com");
+                "info@techstore.com",100);
 
                 s.Print();
 
